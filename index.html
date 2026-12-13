@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI 导航站 · 55 个真正能用的中文 AI 工具</title>
+<meta name="description" content="分类整理的 AI 工具导航：对话模型、写作、绘图、视频、编程、音频、效率工具。每个链接都实测可打开，无死链。">
+<meta name="theme-color" content="#ffffff">
+<style>
+  :root{
+    --bg:#f6f7f9; --bg2:#ffffff; --fg:#131417; --fg2:#5b6270; --fg3:#8b93a1;
+    --line:#e6e8ec; --card:#ffffff; --card-hover:#ffffff;
+    --accent:#2f6df6; --accent-soft:#e8effd;
+    --shadow:0 1px 2px rgba(16,24,40,.05), 0 8px 24px -12px rgba(16,24,40,.18);
+    --shadow-hover:0 2px 4px rgba(16,24,40,.06), 0 16px 32px -12px rgba(16,24,40,.24);
+    --radius:16px;
+  }
+  html[data-theme="dark"]{
+    --bg:#0d1014; --bg2:#12161c; --fg:#eef1f5; --fg2:#9aa4b2; --fg3:#6b7482;
+    --line:#222933; --card:#151a21; --card-hover:#1a2029;
+    --accent:#6f9bff; --accent-soft:#1b2740;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 30px -14px rgba(0,0,0,.8);
+    --shadow-hover:0 2px 6px rgba(0,0,0,.5), 0 18px 40px -16px rgba(0,0,0,.9);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--fg);
+    font:16px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",Roboto,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:calc(40px + env(safe-area-inset-bottom));
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+
+  /* ---------- 顶栏 ---------- */
+  header{
+    position:sticky;top:0;z-index:20;
+    background:var(--bg);
+    background:color-mix(in srgb, var(--bg) 86%, transparent);
+    backdrop-filter:saturate(180%) blur(14px);
+    -webkit-backdrop-filter:saturate(180%) blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .bar{display:flex;align-items:center;gap:14px;padding:12px 0}
+  .brand{display:flex;align-items:center;gap:10px;flex:0 0 auto}
+  .logo{
+    width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
+    background:linear-gradient(135deg,#2f6df6,#7c4dff);color:#fff;font-weight:700;font-size:15px;
+    letter-spacing:.5px;
+  }
+  .brand b{font-size:17px;letter-spacing:.2px;display:block;line-height:1.2}
+  .brand small{display:block;font-size:11px;color:var(--fg3);line-height:1.4}
+  .search{
+    flex:1 1 auto;position:relative;min-width:0;
+  }
+  .search input{
+    width:100%;height:42px;border-radius:12px;border:1px solid var(--line);
+    background:var(--card);color:var(--fg);padding:0 42px 0 40px;font-size:15px;
+    outline:none;transition:border-color .15s, box-shadow .15s;
+  }
+  .search input::placeholder{color:var(--fg3)}
+  .search input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+  .search .ico-s{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--fg3);pointer-events:none}
+  .search kbd{
+    position:absolute;right:10px;top:50%;transform:translateY(-50%);
+    font:11px/1 ui-monospace,monospace;color:var(--fg3);border:1px solid var(--line);
+    border-radius:6px;padding:4px 6px;background:var(--bg);
+  }
+  .theme{
+    flex:0 0 auto;width:42px;height:42px;border-radius:12px;border:1px solid var(--line);
+    background:var(--card);color:var(--fg2);display:grid;place-items:center;cursor:pointer;
+    transition:background .15s,color .15s,border-color .15s;
+  }
+  .theme:hover{color:var(--fg);border-color:var(--fg3)}
+
+  /* ---------- 分类 ---------- */
+  .cats{display:flex;gap:8px;overflow-x:auto;padding:10px 0 12px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .cats::-webkit-scrollbar{display:none}
+  .chip{
+    flex:0 0 auto;height:34px;padding:0 14px;border-radius:999px;border:1px solid var(--line);
+    background:var(--card);color:var(--fg2);font-size:13.5px;cursor:pointer;white-space:nowrap;
+    display:inline-flex;align-items:center;gap:6px;transition:all .15s;
+  }
+  .chip:hover{color:var(--fg);border-color:var(--fg3)}
+  .chip[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+  .chip i{font-style:normal;font-size:11.5px;opacity:.6}
+
+  /* ---------- 主区 ---------- */
+  main{padding-top:6px}
+  .hint{color:var(--fg3);font-size:12.5px;margin:2px 0 18px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .hint .dot{width:3px;height:3px;border-radius:50%;background:var(--fg3);display:inline-block}
+  .grp{margin:0 0 30px}
+  .grp[hidden]{display:none}
+  .grp h2{
+    font-size:14px;font-weight:600;color:var(--fg2);margin:0 0 12px;letter-spacing:.4px;
+    display:flex;align-items:center;gap:8px;
+  }
+  .grp h2 span{font-size:11.5px;color:var(--fg3);font-weight:400}
+  .grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(266px,1fr))}
+
+  .card{
+    position:relative;display:flex;gap:12px;align-items:flex-start;
+    padding:14px;border-radius:var(--radius);background:var(--card);border:1px solid var(--line);
+    box-shadow:var(--shadow);transition:transform .14s, box-shadow .14s, border-color .14s, background .14s;
+    min-height:92px;
+  }
+  .card:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover);border-color:color-mix(in srgb,var(--accent) 35%,var(--line));background:var(--card-hover)}
+  .card:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .avatar{
+    flex:0 0 auto;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;
+    font-weight:700;font-size:15px;color:#fff;letter-spacing:.3px;
+  }
+  .body{min-width:0;flex:1 1 auto;padding-right:16px}
+  .name{font-size:15.5px;font-weight:600;letter-spacing:.2px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .desc{font-size:13px;color:var(--fg2);line-height:1.5;margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .host{font-size:11px;color:var(--fg3);margin-top:6px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .card:has(.promo) .host{padding-right:60px}
+  .arrow{position:absolute;right:12px;top:12px;color:var(--fg3);font-size:13px;transition:transform .15s,color .15s}
+  .card:hover .arrow{transform:translate(2px,-2px);color:var(--accent)}
+
+  /* 推广位：结构已留好，接了联盟链接才显示，现在只是虚线占位 */
+  .promo{
+    position:absolute;right:12px;bottom:10px;font-size:10.5px;line-height:1;
+    padding:4px 7px;border-radius:6px;border:1px dashed var(--line);color:var(--fg3);
+    background:transparent;letter-spacing:.3px;
+  }
+  .promo:empty{display:none}
+  .promo[data-linked="1"]{
+    border-style:solid;border-color:color-mix(in srgb,var(--accent) 45%,var(--line));
+    color:var(--accent);background:var(--accent-soft);
+  }
+
+  .empty{display:none;text-align:center;color:var(--fg3);padding:64px 0 80px;font-size:14px}
+  .empty b{display:block;color:var(--fg2);font-size:15px;margin-bottom:6px}
+
+  footer{
+    border-top:1px solid var(--line);margin-top:8px;padding:22px 0 8px;
+    color:var(--fg3);font-size:12px;line-height:1.8;
+  }
+  footer b{color:var(--fg2);font-weight:600}
+  .top{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:15;
+    width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card);
+    color:var(--fg2);display:none;place-items:center;cursor:pointer;box-shadow:var(--shadow)}
+  .top.on{display:grid}
+
+  @media (max-width:720px){
+    .wrap{padding:0 12px}
+    .bar{flex-wrap:wrap;gap:10px;padding:10px 0}
+    .brand small{display:none}
+    .search{order:3;flex:1 0 100%}
+    .search kbd{display:none}
+    .logo{width:30px;height:30px;font-size:13px}
+    .theme{margin-left:auto}
+    .brand b{font-size:15px}
+    .grid{grid-template-columns:1fr;gap:10px}
+    .card{padding:13px;min-height:auto}
+    .desc{-webkit-line-clamp:3}
+    .grp h2{font-size:13px;margin-bottom:10px}
+    .hint{font-size:12px}
+    .cats{padding:8px 0 10px}
+  }
+  @media (min-width:721px) and (max-width:1000px){
+    .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="bar">
+      <div class="brand">
+        <div class="logo">AI</div>
+        <div>
+          <b>AI 导航站</b>
+          <small>55 个实测能打开的中文 AI 工具</small>
+        </div>
+      </div>
+      <div class="search">
+        <span class="ico-s">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        </span>
+        <input id="q" type="search" placeholder="搜工具名或用途，比如 配音 / 视频 / 写作…" autocomplete="off" aria-label="搜索工具">
+        <kbd>/</kbd>
+      </div>
+      <button class="theme" id="themeBtn" type="button" aria-label="切换深浅色" title="切换深浅色">
+        <svg id="iconSun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+        <svg id="iconMoon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="display:none"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8Z"/></svg>
+      </button>
+    </div>
+    <div class="cats" id="cats" role="tablist" aria-label="分类">
+      <button class="chip" role="tab" aria-pressed="true" data-cat="all">全部 <i>55</i></button>
+      <button class="chip" role="tab" aria-pressed="false" data-cat="chat">对话模型 <i>9</i></button>
+      <button class="chip" role="tab" aria-pressed="false" data-cat="write">写作 <i>8</i></button>
+      <button class="chip" role="tab" aria-pressed="false" data-cat="image">绘图 <i>8</i></button>
+      <button class="chip" role="tab" aria-pressed="false" data-cat="video">视频 <i>8</i></button>
+      <button class="chip" role="tab" aria-pressed="false" data-cat="code">编程 <i>9</i></button>
+      <button class="chip" role="tab" aria-pressed="false" data-cat="audio">音频 <i>6</i></button>
+      <button class="chip" role="tab" aria-pressed="false" data-cat="tool">效率工具 <i>7</i></button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="hint">
+    <span>所有链接于 2026-12-13 逐一实测可打开</span><span class="dot"></span>
+    <span>核不到的宁可没收</span><span class="dot"></span>
+    <span>点卡片直接跳官网</span>
+  </p>
+
+  <!-- ============ 对话模型 ============ -->
+  <section class="grp" data-cat="chat">
+    <h2>对话模型 <span>9 个</span></h2>
+    <div class="grid">
+      <a class="card" href="https://chat.deepseek.com" target="_blank" rel="noopener" data-key="deepseek 深度求索 推理 代码 对话">
+        <span class="avatar" style="background:linear-gradient(135deg,#3b6df5,#1e40af)">D</span>
+        <span class="body"><span class="name">DeepSeek</span><span class="desc">推理和写代码最稳的一家，网页版免费用</span><span class="host">chat.deepseek.com</span></span>
+        <span class="arrow">↗</span>
+      </a>
+      <a class="card" href="https://www.kimi.com" target="_blank" rel="noopener" data-key="kimi 月之暗面 长文本 文档">
+        <span class="avatar" style="background:linear-gradient(135deg,#1f2937,#4b5563)">K</span>
+        <span class="body"><span class="name">Kimi</span><span class="desc">长文档、长网页丢进去就能读，查资料顺手</span><span class="host">www.kimi.com</span></span>
+        <span class="arrow">↗</span>
+      </a>
+      <a class="card" href="https://www.doubao.com" target="_blank" rel="noopener" data-key="豆包 字节 语音 手机 对话">
+        <span class="avatar" style="background:linear-gradient(135deg,#2b7fff,#00c2ff)">豆</span>
+        <span class="body"><span class="name">豆包</span><span class="desc">字节的日常助手，语音对话和手机端最顺</span><span class="host">www.doubao.com</span></span>
+        <span class="arrow">↗</span>
+      </a>
+      <a class="card" href="https://www.qianwen.com" target="_blank" rel="noopener" data-key="千问 通义 阿里 办公 文档">
+        <span class="avatar" style="background:linear-gradient(135deg,#6d4aff,#9b6bff)">千</span>
+        <span class="body"><span class="name">千问</span><span class="desc">阿里通义千问，办公写作加文档处理一条龙</span><span class="host">www.qianwen.com</span></span>
+        <span class="arrow">↗</span>
+      </a>
+      <a class="card" href="https://wenxin.baidu.com" target="_blank" rel="noopener" data-key="文心 百度 助手 问答 办公">
+        <span class="avatar" style="background:linear-gradient(135deg,#1668ff,#4aa8ff)">文</span>
+        <span class="body"><span class="name">文心助手</span><span class="desc">百度文心，中文知识问答和办公场景的老手</span><span class="host">wenxin.baidu.com</span></span>
+        <span class="arrow">↗</span>
+      </a>
+      <a class="card" href="https://chatglm.cn" target="_blank" rel="noopener" data-key="智谱 清言 glm 智能体 agent">
+        <span class="avatar" style="background:linear-gradient(135deg,#0f172a,#334155)">智</span>
+        <span class="body"><span class="name">智谱清言</span><span class="desc">智谱 GLM，多 Agent 协作，也能挂文件干活</span><span class="host">chatglm.cn</span></span>
+        <span class="arrow">↗</span>
+      </a>
+      <a class="card" href="https://yuanbao.tencent.com" target="_blank" rel="noopener" data-key="腾讯 元宝 微信 公众号 总结">
+        <span class="avatar" style="background:linear-gradient(135deg,#0b8ce8,#12b8f0)">元</span>
+        <span class="body"><span class="name">腾讯元宝</span><span class="desc">接微信生态，公众号文章丢进去直接做总结</span><span class="host">yuanbao.tencent.com</span></span>
+        <span class="arrow">↗</span>
+      </a>
+      <a class="card" href="https://www.tiangong.cn" target="_blank" rel="noopener" data-key="天工 昆仑万维 办公 智能体">
+        <span class="avatar" style="background:linear-gradient(135deg,#6b21a8,#a855f7)">天</span>
+        <span class="body"><span class="name">天工 AI</span><span class="desc">昆仑万维出品，主打 AI 办公智能体</span><span class="host">www.tiangong.cn</span></span>
+        <span class="arrow">↗</span>
+      </a>
+      <a class="card" href="https://work.n.cn" target="_blank" rel="noopener" data-key="纳米 ai 360 搜索 聚合 工作台">
+        <span class="avatar" style="background:linear-gradient(135deg,#e11d48,#fb7185)">纳</span>
+        <span class="body"><span class="name">纳米 AI</span><span class="desc">360 出的工作台，多模型聚合再出文档</span><span class="host">work.n.cn</span></span>
+        <span class="arrow">↗</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ============ 写作 ============ -->
+  <section class="grp" data-cat="write">
+    <h2>写作与文档 <span>8 个</span></h2>
+    <div class="grid">
+      <a class="card" href="https://xiezuocat.com" target="_blank" rel="noopener" data-key="秘塔 写作猫 校对 润色 语法 错别字">
+        <span class="avatar" style="background:linear-gradient(135deg,#0d9488,#14b8a6)">秘</span>
+        <span class="body"><span class="name">秘塔写作猫</span><span class="desc">中文语法校对和改写，投稿前先过一遍错别字</span><span class="host">xiezuocat.com</span></span>
+        <span class="arrow">↗</span>
+      </a>
+      <a class="card" href="https://docs.qq.com" target="_blank" rel="noopener" data-key="腾讯文档 在线 word 表格 协作">
+        <span class="avatar" style="background:linear-gradient(135deg,#1a73e8,#4dabf7)">腾</span>
+        <span class="body"><span class="name">腾讯文档</span><span class="desc">在线 Word/表格/幻灯片，多人在线改稿</span><span class="host">docs.qq.com</span></span>
+        <span class="arrow">↗</span>
+      </a>
+      <a class="card" href="https://www.kdocs.cn" target="_blank" rel="noopener" data-key="金山 文档 wps kdocs 表格">
+        <span class="avatar" style="background:linear-gradient(135deg,#e11d48,#f43f5e)">金</span>
+        <span class="body"><span class="name">金山文档</span><span class="desc">WPS 在线版，和电脑上的 WPS 文件互通</span><span class="host">www.kdocs.cn</span></span>
+        <span class="arrow">↗</span>
+      </a>
+      <a class="card" href="https://shimo.im" target="_blank" rel="noopener" data-key="石墨 文档 协作 表格 幻灯片">
+        <span class="avatar" style="background:linear-gradient(135deg,#059669,#34d399)">石</span>
+        <span class="body"><span class="name">石墨文档</span><span class="desc">轻量协作文档，表格、幻灯片都有</span><span class="host">shimo.im</span></span>
+        <span class="arrow">↗</span>
+      </a>
+      <a class="card" href="https://www.yuque.com" target="_blank" rel="noopener" data-key="语雀 知识库 笔记 素材 长篇">
+        <span class="avatar" style="background:linear-gradient(135deg,#0891b2,#22d3ee)">语</span>
+        <span class="body"><span class="name">语雀</span><span class="desc">文档加知识库，攒素材、攒长篇成稿都行</span><span class="host">www.yuque.com</span></span>
+        <span class="arrow">↗</span>
+      </a>
+      <a class="card" href="https://www.feishu.cn" target="_blank" rel="noopener" data-key="飞书 文档 字节 办公 ai">
+        <span class="avatar" style="background:linear-gradient(135deg,#2563eb,#60a5fa)">飞</span>
+        <span class="body"><span class="name">飞书文档</span><span class="desc">字节的办公套件，文档里能直接调 AI 写</span><span class="host">www.feishu.cn</span></span>
+        <span class="arrow">↗</span>
+      </a>
+      <a class="card" href="https://xiumi.us" target="_blank" rel="noopener" data-key="秀米 公众号 排版 模板 图文">
+        <span class="avatar" style="background:linear-gradient(135deg,#db2777,#f472b6)">秀</span>
+        <span class="body"><span class="name">秀米</span><span class="desc">公众号排版模板，图文一键套版</span><span class="host">xiumi.us</span></span>
+        <span class="arrow">↗</span>
+      </a>
+      <a class="card" href="https://www.135editor.com" target="_blank" rel="noopener" data-key="135 编辑器 公众号 排版 ai">
+        <span class="avatar" style="background:linear-gradient(135deg,#f97316,#fbbf24)">135</span>
+        <span class="body"><span class="name">135 编辑器</span><span class="desc">公众号排版加 AI 排版，样式库最大的一家</span><span class="host">www.135editor.com</span></span>
+        <span class="arrow">↗</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ============ 绘图 ============ -->
+  <section class="grp" data-cat="image">
+    <h2>绘图与设计 <span>8 个</span></h2>
+    <div class="grid">
+      <a class="card" href="https://jimeng.jianying.com" target="_blank" rel="noopener" data-key="即梦 剪映 文生图 画图 提示词">
+        <span class="avatar" style="background:linear-gradient(135deg,#7c3aed,#a78bfa)">即</span>
+        <span class="body"><span class="name">即梦 AI</span><span class="desc">剪映团队做的，中文提示词听得懂，出图快</span><span class="host">jimeng.jianying.com</span></span>
+        <span class="arrow">↗</span>
+        <span class="promo" data-promo-id="jimeng">推广位</span>
+      </a>
+      <a class="card" href="https://tongyi.aliyun.com/wan/" target="_blank" rel="noopener" data-key="通义 万相 阿里 绘图 视频 生成">
+        <span class="avatar" style="background:linear-gradient(135deg,#6d4aff,#c084fc)">万</span>
+        <span class="body"><span class="name">通义万相</span><span class="desc">阿里的图像生成模型，写实人像和海报稳</span><span class="host">tongyi.aliyun.com/wan/</span></span>
+        <span class="arrow">↗</span>
+      </a>
+      <a class="card" href="https://www.liblib.art" target="_blank" rel="noopener" data-key="liblib 哩布 模型 工作流 sd 社区">
+        <span class="avatar" style="background:linear-gradient(135deg,#4f46e5,#818cf8)">L</span>
+        <span class="body"><span class="name">LiblibAI</span><span class="desc">国内模型与工作流社区，SD 生态的入口</span><span class="host">www.liblib.art</span></span>
+        <span class="arrow">↗</span>
+      </a>
+      <a class="card" href="https://www.wujieai.com" target="_blank" rel="noopener" data-key="无界 ai 绘画 套图 商用">
+        <span class="avatar" style="background:linear-gradient(135deg,#0ea5e9,#38bdf8)">无</span>
+        <span class="body"><span class="name">无界 AI</span><span class="desc">中文绘画工具，套图生成和商用授权分档清楚</span><span class="host">www.wujieai.com</span></span>
+        <span class="arrow">↗</span>
+      </a>
+      <a class="card" href="https://www.whee.com" target="_blank" rel="noopener" data-key="whee 美图 绘图 人像 海报">
+        <span class="avatar" style="background:linear-gradient(135deg,#ec4899,#f9a8d4)">W</span>
+        <span class="body"><span class="name">WHEE</span><span class="desc">美图的 AI 绘图，人像和海报类效果好</span><span class="host">www.whee.com</span></span>
+        <span class="arrow">↗</span>
+      </a>
+      <a class="card" href="https://www.gaoding.com" target="_blank" rel="noopener" data-key="稿定 设计 抠图 海报 模板 课件">
+        <span class="avatar" style="background:linear-gradient(135deg,#7c2d12,#ea580c)">稿</span>
+        <span class="body"><span class="name">稿定设计</span><span class="desc">做图、抠图、海报模板，课件封面几分钟搞定</span><span class="host">www.gaoding.com</span></span>
+        <span class="arrow">↗</span>
+      </a>
+      <a class="card" href="https://818ps.com" target="_blank" rel="noopener" data-key="图怪兽 模板 在线 做图 首图">
+        <span class="avatar" style="background:linear-gradient(135deg,#ca8a04,#facc15)">图</span>
+        <span class="body"><span class="name">图怪兽</span><span class="desc">在线模板作图，公众号首图和配图够用</span><span class="host">818ps.com</span></span>
+        <span class="arrow">↗</span>
+      </a>
+      <a class="card" href="https://www.canva.cn" target="_blank" rel="noopener" data-key="canva 可画 模板 设计 海报">
+        <span class="avatar" style="background:linear-gradient(135deg,#06b6d4,#7c3aed)">C</span>
+        <span class="body"><span class="name">Canva 可画</span><span class="desc">国际设计工具的中文站，模板体系最全</span><span class="host">www.canva.cn</span></span>
+        <span class="arrow">↗</span>
+        <span class="promo" data-promo-id="canva">推广位</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ============ 视频 ============ -->
+  <section class="grp" data-cat="video">
+    <h2>视频 <span>8 个</span></h2>
+    <div class="grid">
+      <a class="card" href="https://www.jianying.com" target="_blank" rel="noopener" data-key="剪映 剪辑 字幕 配音 短视频">
+        <span class="avatar" style="background:linear-gradient(135deg,#111827,#374151)">剪</span>
+        <span class="body"><span class="name">剪映</span><span class="desc">剪辑加自动字幕加 AI 配音，短视频标配</span><span class="host">www.jianying.com</span></span>
+        <span class="arrow">↗</span>
+      </a>
+      <a class="card" href="https://klingai.com" target="_blank" rel="noopener" data-key="可灵 kling 快手 视频 生成 运镜">
+        <span class="avatar" style="background:linear-gradient(135deg,#111827,#f59e0b)">可</span>
+        <span class="body"><span class="name">可灵 AI</span><span class="desc">快手视频生成模型，画质和运镜在国产里靠前</span><span class="host">klingai.com</span></span>
+        <span class="arrow">↗</span>
+        <span class="promo" data-promo-id="kling">推广位</span>
+      </a>
+      <a class="card" href="https://www.vidu.cn" target="_blank" rel="noopener" data-key="vidu 生数 参考图 人物 一致性">
+        <span class="avatar" style="background:linear-gradient(135deg,#0f766e,#2dd4bf)">V</span>
+        <span class="body"><span class="name">Vidu</span><span class="desc">参考图生视频，人物一致性做得住</span><span class="host">www.vidu.cn</span></span>
+        <span class="arrow">↗</span>
+      </a>
+      <a class="card" href="https://hailuoai.video" target="_blank" rel="noopener" data-key="海螺 minimax 视频 生成">
+        <span class="avatar" style="background:linear-gradient(135deg,#1d4ed8,#93c5fd)">海</span>
+        <span class="body"><span class="name">海螺 AI</span><span class="desc">MiniMax 的视频生成，中文提示词直接可用</span><span class="host">hailuoai.video</span></span>
+        <span class="arrow">↗</span>
+      </a>
+      <a class="card" href="https://hunyuan.tencent.com" target="_blank" rel="noopener" data-key="腾讯 混元 hunyuan 图像 视频 生成">
+        <span class="avatar" style="background:linear-gradient(135deg,#1e40af,#60a5fa)">混</span>
+        <span class="body"><span class="name">腾讯混元</span><span class="desc">腾讯自己的生成模型，图像视频入口都在这里</span><span class="host">hunyuan.tencent.com</span></span>
+        <span class="arrow">↗</span>
+      </a>
+      <a class="card" href="https://aigc.baidu.com" target="_blank" rel="noopener" data-key="度加 百度 文章 转 视频 创作">
+        <span class="avatar" style="background:linear-gradient(135deg,#1d4ed8,#3b82f6)">度</span>
+        <span class="body"><span class="name">度加创作</span><span class="desc">百度一站式创作，一篇文章能直接转成视频</span><span class="host">aigc.baidu.com</span></span>
+        <span class="arrow">↗</span>
+      </a>
+      <a class="card" href="https://www.laihua.com" target="_blank" rel="noopener" data-key="来画 动画 数字人 视频">
+        <span class="avatar" style="background:linear-gradient(135deg,#be123c,#fb7185)">来</span>
+        <span class="body"><span class="name">来画</span><span class="desc">AI 动画和数字人口播，做讲解视频省事</span><span class="host">www.laihua.com</span></span>
+        <span class="arrow">↗</span>
+      </a>
+      <a class="card" href="https://bcut.bilibili.cn" target="_blank" rel="noopener" data-key="必剪 b站 bilibili 剪辑 模板">
+        <span class="avatar" style="background:linear-gradient(135deg,#0ea5e9,#22d3ee)">必</span>
+        <span class="body"><span class="name">必剪</span><span class="desc">B 站官方剪辑工具，模板化做短视频</span><span class="host">bcut.bilibili.cn</span></span>
+        <span class="arrow">↗</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ============ 编程 ============ -->
+  <section class="grp" data-cat="code">
+    <h2>编程 <span>9 个</span></h2>
+    <div class="grid">
+      <a class="card" href="https://lingma.aliyun.com" target="_blank" rel="noopener" data-key="通义 灵码 阿里云 编程 补全 助手">
+        <span class="avatar" style="background:linear-gradient(135deg,#7c3aed,#22d3ee)">灵</span>
+        <span class="body"><span class="name">通义灵码</span><span class="desc">阿里云的 AI 编程助手，IDEA 和 VS Code 都有插件</span><span class="host">lingma.aliyun.com</span></span>
+        <span class="arrow">↗</span>
+      </a>
+      <a class="card" href="https://www.trae.cn" target="_blank" rel="noopener" data-key="trae 字节 ide 智能体 agent 写项目">
+        <span class="avatar" style="background:linear-gradient(135deg,#111827,#6b7280)">T</span>
+        <span class="body"><span class="name">TRAE</span><span class="desc">字节的 AI IDE，中文界面，能让 Agent 写整个项目</span><span class="host">www.trae.cn</span></span>
+        <span class="arrow">↗</span>
+        <span class="promo" data-promo-id="trae">推广位</span>
+      </a>
+      <a class="card" href="https://comate.baidu.com" target="_blank" rel="noopener" data-key="文心 快码 comate 百度 代码">
+        <span class="avatar" style="background:linear-gradient(135deg,#2563eb,#60a5fa)">快</span>
+        <span class="body"><span class="name">文心快码</span><span class="desc">百度的代码助手，补全和注释生成都行</span><span class="host">comate.baidu.com</span></span>
+        <span class="arrow">↗</span>
+      </a>
+      <a class="card" href="https://codegeex.cn" target="_blank" rel="noopener" data-key="codegeex 智谱 代码 补全 翻译">
+        <span class="avatar" style="background:linear-gradient(135deg,#0f172a,#475569)">CG</span>
+        <span class="body"><span class="name">CodeGeeX</span><span class="desc">智谱的代码模型，代码补全加跨语言翻译</span><span class="host">codegeex.cn</span></span>
+        <span class="arrow">↗</span>
+      </a>
+      <a class="card" href="https://gitee.com" target="_blank" rel="noopener" data-key="gitee 码云 仓库 托管 git">
+        <span class="avatar" style="background:linear-gradient(135deg,#dc2626,#f87171)">G</span>
+        <span class="body"><span class="name">Gitee</span><span class="desc">国内代码托管，仓库和协作都在这里</span><span class="host">gitee.com</span></span>
+        <span class="arrow">↗</span>
+      </a>
+      <a class="card" href="https://modelscope.cn" target="_blank" rel="noopener" data-key="modelscope 魔搭 阿里 开源 模型 推理">
+        <span class="avatar" style="background:linear-gradient(135deg,#4f46e5,#a855f7)">M</span>
+        <span class="body"><span class="name">ModelScope 魔搭</span><span class="desc">阿里的模型社区，开源模型在线跑，不花钱试</span><span class="host">modelscope.cn</span></span>
+        <span class="arrow">↗</span>
+      </a>
+      <a class="card" href="https://developer.aliyun.com" target="_blank" rel="noopener" data-key="阿里云 开发者 社区 文档 示例">
+        <span class="avatar" style="background:linear-gradient(135deg,#f97316,#fdba74)">阿</span>
+        <span class="body"><span class="name">阿里云开发者社区</span><span class="desc">云和 AI 的文档、示例、工具，查参数用</span><span class="host">developer.aliyun.com</span></span>
+        <span class="arrow">↗</span>
+      </a>
+      <a class="card" href="https://juejin.cn" target="_blank" rel="noopener" data-key="掘金 技术 社区 报错 前端">
+        <span class="avatar" style="background:linear-gradient(135deg,#1e3a8a,#3b82f6)">掘</span>
+        <span class="body"><span class="name">掘金</span><span class="desc">中文技术社区，报错和踩坑记录搜这里</span><span class="host">juejin.cn</span></span>
+        <span class="arrow">↗</span>
+      </a>
+      <a class="card" href="https://www.csdn.net" target="_blank" rel="noopener" data-key="csdn 博客 问答 报错 检索">
+        <span class="avatar" style="background:linear-gradient(135deg,#991b1b,#ef4444)">C</span>
+        <span class="body"><span class="name">CSDN</span><span class="desc">最大的中文技术问答和博客库，检索报错用</span><span class="host">www.csdn.net</span></span>
+        <span class="arrow">↗</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ============ 音频 ============ -->
+  <section class="grp" data-cat="audio">
+    <h2>音频与配音 <span>6 个</span></h2>
+    <div class="grid">
+      <a class="card" href="https://peiyin.xunfei.cn" target="_blank" rel="noopener" data-key="讯飞 智作 配音 语音 合成 tts 朗读">
+        <span class="avatar" style="background:linear-gradient(135deg,#0e7490,#22d3ee)">讯</span>
+        <span class="body"><span class="name">讯飞智作</span><span class="desc">文字转语音，几十种音色，课件朗读和配音都用它</span><span class="host">peiyin.xunfei.cn</span></span>
+        <span class="arrow">↗</span>
+        <span class="promo" data-promo-id="xf">推广位</span>
+      </a>
+      <a class="card" href="https://www.moyin.com" target="_blank" rel="noopener" data-key="魔音 工坊 配音 有声书 克隆">
+        <span class="avatar" style="background:linear-gradient(135deg,#7c2d12,#f97316)">魔</span>
+        <span class="body"><span class="name">魔音工坊</span><span class="desc">短视频和有声书配音，能克隆自己的声音</span><span class="host">www.moyin.com</span></span>
+        <span class="arrow">↗</span>
+      </a>
+      <a class="card" href="https://www.iflyrec.com" target="_blank" rel="noopener" data-key="讯飞 听见 录音 转写 会议 采访">
+        <span class="avatar" style="background:linear-gradient(135deg,#0369a1,#38bdf8)">听</span>
+        <span class="body"><span class="name">讯飞听见</span><span class="desc">录音转文字，采访和课堂录音整理成稿</span><span class="host">www.iflyrec.com</span></span>
+        <span class="arrow">↗</span>
+      </a>
+      <a class="card" href="https://tingwu.aliyun.com" target="_blank" rel="noopener" data-key="通义 听悟 转写 摘要 会议">
+        <span class="avatar" style="background:linear-gradient(135deg,#6d4aff,#22d3ee)">悟</span>
+        <span class="body"><span class="name">通义听悟</span><span class="desc">会议和视频转写加摘要，按时间轴定位原话</span><span class="host">tingwu.aliyun.com</span></span>
+        <span class="arrow">↗</span>
+      </a>
+      <a class="card" href="https://tianyin.music.163.com" target="_blank" rel="noopener" data-key="网易 天音 音乐 编曲 写歌">
+        <span class="avatar" style="background:linear-gradient(135deg,#b91c1c,#f87171)">天</span>
+        <span class="body"><span class="name">网易天音</span><span class="desc">网易的 AI 音乐，写旋律、编曲都能试</span><span class="host">tianyin.music.163.com</span></span>
+        <span class="arrow">↗</span>
+      </a>
+      <a class="card" href="https://www.haimian.com" target="_blank" rel="noopener" data-key="海绵 音乐 写歌 翻唱 音色 免费">
+        <span class="avatar" style="background:linear-gradient(135deg,#0ea5e9,#c084fc)">海</span>
+        <span class="body"><span class="name">海绵音乐</span><span class="desc">免费 AI 写歌，一键改编翻唱热歌</span><span class="host">www.haimian.com</span></span>
+        <span class="arrow">↗</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ============ 效率工具 ============ -->
+  <section class="grp" data-cat="tool">
+    <h2>效率工具 <span>7 个</span></h2>
+    <div class="grid">
+      <a class="card" href="https://metaso.cn" target="_blank" rel="noopener" data-key="秘塔 ai 搜索 来源 学术">
+        <span class="avatar" style="background:linear-gradient(135deg,#0d9488,#2dd4bf)">搜</span>
+        <span class="body"><span class="name">秘塔 AI 搜索</span><span class="desc">中文 AI 搜索，答案带来源，能点进去核</span><span class="host">metaso.cn</span></span>
+        <span class="arrow">↗</span>
+      </a>
+      <a class="card" href="https://www.quark.cn" target="_blank" rel="noopener" data-key="夸克 浏览器 搜索 扫描 手机">
+        <span class="avatar" style="background:linear-gradient(135deg,#1d4ed8,#22d3ee)">夸</span>
+        <span class="body"><span class="name">夸克</span><span class="desc">浏览器加 AI 搜索和扫描，手机端特别顺手</span><span class="host">www.quark.cn</span></span>
+        <span class="arrow">↗</span>
+      </a>
+      <a class="card" href="https://fanyi.youdao.com" target="_blank" rel="noopener" data-key="有道 翻译 中英 文档">
+        <span class="avatar" style="background:linear-gradient(135deg,#dc2626,#f97316)">有</span>
+        <span class="body"><span class="name">有道翻译</span><span class="desc">中英互译加整篇文档翻译，术语能自己加</span><span class="host">fanyi.youdao.com</span></span>
+        <span class="arrow">↗</span>
+      </a>
+      <a class="card" href="https://www.deepl.com" target="_blank" rel="noopener" data-key="deepl 翻译 英文 长句 邮件">
+        <span class="avatar" style="background:linear-gradient(135deg,#0f172a,#64748b)">D</span>
+        <span class="body"><span class="name">DeepL</span><span class="desc">长句翻译质量高，写英文邮件和简介用它</span><span class="host">www.deepl.com</span></span>
+        <span class="arrow">↗</span>
+      </a>
+      <a class="card" href="https://mubu.com" target="_blank" rel="noopener" data-key="幕布 大纲 笔记 思维导图">
+        <span class="avatar" style="background:linear-gradient(135deg,#059669,#84cc16)">幕</span>
+        <span class="body"><span class="name">幕布</span><span class="desc">大纲笔记，一键转成思维导图，备课时好用</span><span class="host">mubu.com</span></span>
+        <span class="arrow">↗</span>
+      </a>
+      <a class="card" href="https://dida365.com" target="_blank" rel="noopener" data-key="滴答 清单 待办 日历 提醒">
+        <span class="avatar" style="background:linear-gradient(135deg,#0284c7,#38bdf8)">滴</span>
+        <span class="body"><span class="name">滴答清单</span><span class="desc">待办加日历，手机电脑同步，作业和日程都能记</span><span class="host">dida365.com</span></span>
+        <span class="arrow">↗</span>
+      </a>
+      <a class="card" href="https://www.yinxiang.com" target="_blank" rel="noopener" data-key="印象 笔记 剪藏 素材 收藏">
+        <span class="avatar" style="background:linear-gradient(135deg,#166534,#4ade80)">印</span>
+        <span class="body"><span class="name">印象笔记</span><span class="desc">剪藏网页、存随手素材，攒写作材料用</span><span class="host">www.yinxiang.com</span></span>
+        <span class="arrow">↗</span>
+      </a>
+    </div>
+  </section>
+
+  <div class="empty" id="empty">
+    <b>没搜到</b>
+    换个词试试，比如「配音」「视频」「润色」；或者点上面的「全部」。
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b>收录口径</b>：只收当前能打开、官网地址可核实的工具，共 55 个，7 类。2026-12-13 逐个实测，剔除的包括打不开或返回错误的站点（宁可空着也不放死链）。</p>
+    <p><b>推广位</b>：卡片右下角有虚线小标的位置，是给联盟分成预留的。现在全部为空，没有任何推广链接、没有追踪代码，点卡片只是直达官网。</p>
+    <p><b>说明</b>：本站是静态页，不收集任何数据，不需要登录。工具价格与政策以各家官网为准。</p>
+  </div>
+</footer>
+
+<button class="top" id="topBtn" type="button" aria-label="回到顶部">↑</button>
+
+<script>
+(function () {
+  var doc = document.documentElement;
+  var q = document.getElementById('q');
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var groups = Array.prototype.slice.call(document.querySelectorAll('.grp'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+  var empty = document.getElementById('empty');
+  var themeBtn = document.getElementById('themeBtn');
+  var iconSun = document.getElementById('iconSun');
+  var iconMoon = document.getElementById('iconMoon');
+
+  /* ---------- 深浅色 ---------- */
+  function applyTheme(t) {
+    doc.setAttribute('data-theme', t);
+    var dark = t === 'dark';
+    iconSun.style.display = dark ? 'none' : 'block';
+    iconMoon.style.display = dark ? 'block' : 'none';
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', dark ? '#0d1014' : '#ffffff');
+    try { localStorage.setItem('ainav.theme', t); } catch (e) {}
+  }
+  var saved = null;
+  try { saved = localStorage.getItem('ainav.theme'); } catch (e) {}
+  applyTheme(saved || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+  themeBtn.addEventListener('click', function () {
+    applyTheme(doc.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  });
+
+  /* ---------- 分类 + 搜索 ---------- */
+  var activeCat = 'all';
+
+  function normalize(s) { return (s || '').toLowerCase().replace(/\s+/g, ' '); }
+
+  function render() {
+    var kw = normalize(q.value).trim();
+    var shown = 0;
+    cards.forEach(function (card) {
+      var grp = card.closest('.grp');
+      var catOk = activeCat === 'all' || grp.getAttribute('data-cat') === activeCat;
+      var hay = normalize(card.getAttribute('data-key')) + ' ' +
+                normalize(card.querySelector('.name').textContent) + ' ' +
+                normalize(card.querySelector('.desc').textContent) + ' ' +
+                normalize(card.querySelector('.host').textContent);
+      var kwOk = !kw || kw.split(' ').every(function (w) { return hay.indexOf(w) !== -1; });
+      var ok = catOk && kwOk;
+      card.style.display = ok ? '' : 'none';
+      if (ok) shown++;
+    });
+    groups.forEach(function (grp) {
+      var any = grp.querySelectorAll('.card:not([style*="display: none"])').length > 0;
+      grp.hidden = !any;
+    });
+    empty.style.display = shown ? 'none' : 'block';
+  }
+
+  chips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      chips.forEach(function (c) { c.setAttribute('aria-pressed', 'false'); });
+      chip.setAttribute('aria-pressed', 'true');
+      activeCat = chip.getAttribute('data-cat');
+      render();
+    });
+  });
+
+  var timer = null;
+  q.addEventListener('input', function () {
+    clearTimeout(timer);
+    timer = setTimeout(render, 90);
+  });
+  q.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { q.value = ''; render(); q.blur(); }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === '/' && document.activeElement !== q) { e.preventDefault(); q.focus(); }
+  });
+  render();
+
+  /* ---------- 回到顶部 ---------- */
+  var topBtn = document.getElementById('topBtn');
+  window.addEventListener('scroll', function () {
+    topBtn.classList.toggle('on', window.scrollY > 600);
+  }, { passive: true });
+  topBtn.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  /* ---------- 推广位：留空，不接任何联盟链接 ----------
+     以后接联盟时只改这一处：data-promo-id 对应的 {url, text} 填上，
+     脚本会自动把虚线占位变成可点的小标签，并加 rel="sponsored nofollow"。
+     现在这个对象是空的，所以页面上只有虚线占位，点不了、也没有追踪。   */
+  var PROMO = {
+    /* 示例（先别填）：
+    jimeng: { url: 'https://example.com/?aff=xxx', text: '推广' } */
+  };
+  Object.keys(PROMO).forEach(function (id) {
+    var slot = document.querySelector('[data-promo-id="' + id + '"]');
+    if (!slot || !PROMO[id] || !PROMO[id].url) return;
+    var a = document.createElement('a');
+    a.href = PROMO[id].url;
+    a.target = '_blank';
+    a.rel = 'sponsored nofollow noopener';
+    a.className = slot.className;
+    a.setAttribute('data-linked', '1');
+    a.textContent = PROMO[id].text || '推广';
+    a.setAttribute('title', '推广链接，点开同站工具页');
+    a.addEventListener('click', function (e) { e.stopPropagation(); });
+    slot.replaceWith(a);
+  });
+})();
+</script>
+</body>
+</html>
